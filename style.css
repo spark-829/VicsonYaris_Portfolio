@@ -372,3 +372,4 @@ p { margin: 0; }
 .byline { padding-top: 20px; font-size: 14px; color: var(--ink-2); }
 .byline a { font-weight: 600; }
 .project-page > .section:first-of-type { border-top: 0; padding-top: 28px; }
+.hero-big-num.is-accent { color: var(--accent); }

@@ -4,7 +4,7 @@ Live site: https://spark-829.github.io/VicsonYaris_Portfolio
 
 A single-page portfolio built with plain HTML, CSS and JavaScript (no build step), served by GitHub Pages.
 
-The featured case study is a four-page Power BI report on the [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): 99,441 orders placed between 2016 and 2018. The key visuals are rebuilt as interactive SVG charts in `script.js`, so they stay sharp and work in dark mode.
+The featured case study is the data pipeline (first section and the hero card). The Power BI case study is a four-page Power BI report on the [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): 99,441 orders placed between 2016 and 2018. The key visuals are rebuilt as interactive SVG charts in `script.js`, so they stay sharp and work in dark mode.
 
 ## The Power BI report
 

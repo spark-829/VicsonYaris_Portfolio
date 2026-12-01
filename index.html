@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vicson Yaris · Data Analyst</title>
-  <meta name="description" content="Vicson Yaris, data analyst working in Power BI, DAX, Excel, SQL and Python. Featured: a four-page Power BI analysis of 99K Olist e-commerce orders, an Excel sales workbook with PivotTables and VBA, a daily social media data pipeline from API to Postgres to Power BI, and a records management system for Baguio City built in Next.js and Supabase.">
+  <meta name="description" content="Vicson Yaris, data analyst working in Power BI, DAX, Excel, SQL and Python. Featured: a daily social media data pipeline from API to Postgres to Power BI. Also a four-page Power BI analysis of 99K Olist e-commerce orders, an Excel sales workbook with PivotTables and VBA, and a records management system for Baguio City built in Next.js and Supabase.">
   <link rel="stylesheet" href="style.css">
   <script>
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -18,9 +18,9 @@
       <a class="brand" href="#top" aria-label="Vicson Yaris, home"><span class="brand-mark">VY</span> Vicson Yaris</a>
       <nav aria-label="Primary">
         <ul class="nav-links" id="nav-links">
+          <li><a href="#pipeline">Pipeline</a></li>
           <li><a href="#case-study">Power BI</a></li>
           <li><a href="#excel">Excel</a></li>
-          <li><a href="#pipeline">Pipeline</a></li>
           <li><a href="#rms">Records</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
@@ -47,36 +47,95 @@
         <h1>I find the few numbers that actually move a business&nbsp;— and build the dashboard that makes them obvious.</h1>
         <p class="lede">I'm Vicson Yaris, a Computer Engineering graduate and top-of-class Data Analytics Level&nbsp;III certificate holder. I work in Power BI, DAX, Excel, PostgreSQL and Python. I build the whole path from API to database to dashboard, and I've automated real reporting workflows in the Power Platform.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#case-study">See the featured dashboard</a>
+          <a class="btn btn-primary" href="#pipeline">See the featured data pipeline</a>
+          <a class="btn" href="#case-study">See the Power BI report</a>
           <a class="btn" href="#excel">See the Excel project</a>
-          <a class="btn" href="#pipeline">See the data pipeline</a>
           <a class="btn" href="#rms">See the records system</a>
           <a class="btn" href="https://www.linkedin.com/in/vicson-yaris-67a1b9160" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
 
       <aside class="hero-card" aria-label="Featured project at a glance">
-        <p class="hero-card-label">Featured · Power BI</p>
-        <p class="hero-card-title">Olist Brazilian E-Commerce</p>
-        <p class="hero-card-sub">99,441 orders · 96,096 customers · 2016–2018</p>
+        <p class="hero-card-label">Featured · Data pipeline</p>
+        <p class="hero-card-title">Daily social media ELT pipeline</p>
+        <p class="hero-card-sub">YouTube · TikTok · Instagram · daily since 12 Oct 2026</p>
         <div class="hero-big">
-          <span class="hero-big-num">97.1%</span>
-          <span class="hero-big-cap">of customers never place a second order. Retention, not demand, is the growth ceiling.</span>
+          <span class="hero-big-num is-accent">3,041</span>
+          <span class="hero-big-cap">posts tracked every day, saving the history that the public APIs don't keep.</span>
         </div>
         <dl class="hero-stats">
-          <div><dt>Revenue analysed</dt><dd>R$ 13.6M</dd></div>
-          <div><dt>Report pages</dt><dd>4</dd></div>
-          <div><dt>Findings</dt><dd>12</dd></div>
+          <div><dt>SQL scripts</dt><dd>44</dd></div>
+          <div><dt>Edge Functions</dt><dd>17</dd></div>
+          <div><dt>DAX measures</dt><dd>242</dd></div>
         </dl>
-        <a class="link hero-card-link" href="VicsonYaris_Portfolio.pdf" target="_blank" rel="noopener">Open the full report (PDF) →</a>
+        <a class="link hero-card-link" href="#pipeline">See how it works →</a>
       </aside>
     </section>
 
-    <!-- ============ CASE STUDY ============ -->
-    <section class="section case" id="case-study" aria-labelledby="case-title">
+    <!-- ============ DATA PIPELINE CASE STUDY ============ -->
+    <section class="section case" id="pipeline" aria-labelledby="pipeline-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Featured case study</p>
+          <p class="eyebrow">Featured case study · Data engineering</p>
+          <h2 id="pipeline-title">A social media pipeline that runs every day without me</h2>
+          <p class="section-lede">Public APIs only give today's total, so history has to be saved by the day. I built an ELT pipeline for the YouTube, TikTok and Instagram accounts of a Philippine record label: extract with Python and Edge Functions, load raw JSON into Postgres, model it in SQL, and report it in Power BI. It has run daily since 12 October 2026.</p>
+          <div class="cta-row">
+          </div>
+          <p class="note">I built this for free for a Philippine record label, in exchange for using it in my portfolio. It uses <strong>public data only</strong>, and names are removed.</p>
+        </div>
+
+        <div class="brief">
+          <div><h3>The question</h3><p>Which posts, songs and artists are gaining attention? How does a post compare with a normal post of the same age? Which artists are worth inviting to the next session?</p></div>
+          <div><h3>The data</h3><p>YouTube Data API, Instagram Graph API, TikTok, Spotify charts (kworb) and Deezer catalogs. 3,041 posts tracked, plus benchmark channels from the Philippines, Asia and the US.</p></div>
+          <div><h3>The build</h3><p>Raw JSON saved untouched with a snapshot date, SQL views from raw to staging to mart, and a seven-page Power BI report with a weighted score for ranking artists.</p></div>
+        </div>
+
+        <ul class="kpis" aria-label="Pipeline size">
+          <li><span class="kpi-label">Posts tracked</span><span class="kpi-val">3,041</span></li>
+          <li><span class="kpi-label">SQL scripts</span><span class="kpi-val">44</span></li>
+          <li><span class="kpi-label">Edge Functions</span><span class="kpi-val">17</span></li>
+          <li><span class="kpi-label">Scheduled jobs</span><span class="kpi-val">17</span></li>
+          <li><span class="kpi-label">DAX measures</span><span class="kpi-val">242</span></li>
+          <li><span class="kpi-label">Report pages</span><span class="kpi-val">7</span></li>
+        </ul>
+
+        <div class="project-grid">
+          <article class="project">
+            <p class="project-meta">Extract and load</p>
+            <h3>Many sources, one raw layer</h3>
+            <p>Python scripts and TypeScript Edge Functions call each API and save the response as JSONB with the run date. Raw rows are never edited, so a parser bug is fixed in a view and the data is read again.</p>
+            <ul class="chips small"><li>Python</li><li>yt-dlp</li><li>Playwright</li><li>Supabase</li><li>PostgreSQL</li></ul>
+          </article>
+          <article class="project">
+            <p class="project-meta">Transform</p>
+            <h3>Raw, staging, mart in SQL</h3>
+            <p>Title parsing into artist and song, dimension and daily fact tables, and post age curves, so a new post and an old one can be compared fairly. A labelled synthetic backfill sits in its own schema for testing.</p>
+            <ul class="chips small"><li>SQL views</li><li>CTEs</li><li>Window functions</li><li>Star schema</li></ul>
+          </article>
+          <article class="project">
+            <p class="project-meta">Schedule and quality</p>
+            <h3>Runs, checks itself, stays free</h3>
+            <p>pg_cron calls the Edge Functions and GitHub Actions run the rest. Offline tests, a script that audits every report visual, and a monthly trim keep the database at 257 MB of the 500 MB free limit.</p>
+            <ul class="chips small"><li>pg_cron</li><li>GitHub Actions</li><li>Deno tests</li><li>OAuth 2.0</li></ul>
+          </article>
+        </div>
+
+        <div class="method">
+          <h3>Also built</h3>
+          <ul class="chips">
+            <li>Power BI as a PBIP project (TMDL + PBIR)</li><li>14-day post tracker against usual growth at the same age</li><li>Weighted artist score</li><li>Fan song requests from comments</li>
+            <li>YouTube Analytics OAuth flow</li><li>First dashboard version in Tableau</li>
+          </ul>
+          <p class="note">TikTok has no official data access for this account, so that part uses a scraper. The official Display API connection is built and waits for the account owner.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CASE STUDY ============ -->
+    <section class="section" id="case-study" aria-labelledby="case-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Power BI case study</p>
           <h2 id="case-title">Why a growing marketplace stopped growing</h2>
           <p class="section-lede">A four-page Power BI report on Olist, Brazil's largest department-store marketplace. Revenue climbed through 2017 and then went sideways from March 2018. I set out to explain why, and to rank what to fix first.</p>
           <div class="cta-row">
@@ -368,65 +427,6 @@
             <li>PivotTables on a shared cache</li><li>Slicers</li><li>VBA: refresh, PDF export, report loop</li><li>VBA: CSV cleaning &amp; import log</li><li>Python data generation</li>
           </ul>
           <p class="note">Macros are optional. Windows blocks macros in downloaded files, so right-click the file, open Properties and tick <em>Unblock</em> to use the buttons. The formulas, charts and pivots work without macros.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ DATA PIPELINE CASE STUDY ============ -->
-    <section class="section" id="pipeline" aria-labelledby="pipeline-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Data engineering case study</p>
-          <h2 id="pipeline-title">A social media pipeline that runs every day without me</h2>
-          <p class="section-lede">Public APIs only give today's total, so history has to be saved by the day. I built an ELT pipeline for the YouTube, TikTok and Instagram accounts of a Philippine record label: extract with Python and Edge Functions, load raw JSON into Postgres, model it in SQL, and report it in Power BI. It has run daily since 12 October 2026.</p>
-          <div class="cta-row">
-          </div>
-          <p class="note">I built this for free for a Philippine record label, in exchange for using it in my portfolio. It uses <strong>public data only</strong>, and names are removed.</p>
-        </div>
-
-        <div class="brief">
-          <div><h3>The question</h3><p>Which posts, songs and artists are gaining attention? How does a post compare with a normal post of the same age? Which artists are worth inviting to the next session?</p></div>
-          <div><h3>The data</h3><p>YouTube Data API, Instagram Graph API, TikTok, Spotify charts (kworb) and Deezer catalogs. 3,041 posts tracked, plus benchmark channels from the Philippines, Asia and the US.</p></div>
-          <div><h3>The build</h3><p>Raw JSON saved untouched with a snapshot date, SQL views from raw to staging to mart, and a seven-page Power BI report with a weighted score for ranking artists.</p></div>
-        </div>
-
-        <ul class="kpis" aria-label="Pipeline size">
-          <li><span class="kpi-label">Posts tracked</span><span class="kpi-val">3,041</span></li>
-          <li><span class="kpi-label">SQL scripts</span><span class="kpi-val">44</span></li>
-          <li><span class="kpi-label">Edge Functions</span><span class="kpi-val">17</span></li>
-          <li><span class="kpi-label">Scheduled jobs</span><span class="kpi-val">17</span></li>
-          <li><span class="kpi-label">DAX measures</span><span class="kpi-val">242</span></li>
-          <li><span class="kpi-label">Report pages</span><span class="kpi-val">7</span></li>
-        </ul>
-
-        <div class="project-grid">
-          <article class="project">
-            <p class="project-meta">Extract and load</p>
-            <h3>Many sources, one raw layer</h3>
-            <p>Python scripts and TypeScript Edge Functions call each API and save the response as JSONB with the run date. Raw rows are never edited, so a parser bug is fixed in a view and the data is read again.</p>
-            <ul class="chips small"><li>Python</li><li>yt-dlp</li><li>Playwright</li><li>Supabase</li><li>PostgreSQL</li></ul>
-          </article>
-          <article class="project">
-            <p class="project-meta">Transform</p>
-            <h3>Raw, staging, mart in SQL</h3>
-            <p>Title parsing into artist and song, dimension and daily fact tables, and post age curves, so a new post and an old one can be compared fairly. A labelled synthetic backfill sits in its own schema for testing.</p>
-            <ul class="chips small"><li>SQL views</li><li>CTEs</li><li>Window functions</li><li>Star schema</li></ul>
-          </article>
-          <article class="project">
-            <p class="project-meta">Schedule and quality</p>
-            <h3>Runs, checks itself, stays free</h3>
-            <p>pg_cron calls the Edge Functions and GitHub Actions run the rest. Offline tests, a script that audits every report visual, and a monthly trim keep the database at 257 MB of the 500 MB free limit.</p>
-            <ul class="chips small"><li>pg_cron</li><li>GitHub Actions</li><li>Deno tests</li><li>OAuth 2.0</li></ul>
-          </article>
-        </div>
-
-        <div class="method">
-          <h3>Also built</h3>
-          <ul class="chips">
-            <li>Power BI as a PBIP project (TMDL + PBIR)</li><li>14-day post tracker against usual growth at the same age</li><li>Weighted artist score</li><li>Fan song requests from comments</li>
-            <li>YouTube Analytics OAuth flow</li><li>First dashboard version in Tableau</li>
-          </ul>
-          <p class="note">TikTok has no official data access for this account, so that part uses a scraper. The official Display API connection is built and waits for the account owner.</p>
         </div>
       </div>
     </section>
