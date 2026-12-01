@@ -30,6 +30,17 @@ The workbook's source (generator, build script, VBA modules) lives outside this 
 
 A software project: a demo Records Management System built for Baguio City's Junior Software Developer job order (Next.js, Supabase, Cloudflare Workers). Live demo: https://baguio-rms.vicsonyaris29.workers.dev, code: https://github.com/spark-829/baguio-records-management-system. The six screenshots in `assets/rms/` are 1400 px JPEGs made from the live site on 30 November 2026. The figures in the Records section of `index.html` (8 modules, 8 security controls, 660+ tests, 45 migrations, 228 services, 9.7 s to 30 ms) come from that repo. When it changes, update them here.
 
+## Project pages
+
+Each case study also has its own page, so a different link can be sent for each kind of job:
+
+- `records-system/`: https://spark-829.github.io/VicsonYaris_Portfolio/records-system/
+- `power-bi/`: https://spark-829.github.io/VicsonYaris_Portfolio/power-bi/
+- `excel/`: https://spark-829.github.io/VicsonYaris_Portfolio/excel/
+- `data-pipeline/`: https://spark-829.github.io/VicsonYaris_Portfolio/data-pipeline/
+
+These pages are built from `index.html` by `python3 tools/build_pages.py`. Edit `index.html`, then run the script and commit both. Page titles, descriptions and the contact text for each page are set at the top of the script.
+
 ## Files
 
 - `index.html`: all page content

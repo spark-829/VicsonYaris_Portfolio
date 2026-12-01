@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- Built by tools/build_pages.py from index.html. Edit index.html, then run the script. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data pipeline case study: social media ELT · Vicson Yaris</title>
+  <meta name="description" content="A daily social media ELT pipeline by Vicson Yaris: Python and Edge Functions, Supabase PostgreSQL, SQL models and Power BI.">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" aria-label="Vicson Yaris, home"><span class="brand-mark">VY</span> Vicson Yaris</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../">All projects</a></li>
+          <li><a href="../records-system/">Records system</a></li>
+          <li><a href="../power-bi/">Power BI</a></li>
+          <li><a href="../excel/">Excel</a></li>
+          <li><a href="../data-pipeline/" aria-current="page">Data pipeline</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="project-page">
+    <div class="wrap byline"><p>A project by <strong>Vicson Yaris</strong>, Computer Engineering graduate, Baguio City · <a href="../">See all my projects</a></p></div>
+
+    <section class="section" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Data engineering case study</p>
+          <h2 id="pipeline-title">A social media pipeline that runs every day without me</h2>
+          <p class="section-lede">Public APIs only give today's total, so history has to be saved by the day. I built an ELT pipeline for the YouTube, TikTok and Instagram accounts of a Philippine record label: extract with Python and Edge Functions, load raw JSON into Postgres, model it in SQL, and report it in Power BI. It has run daily since 12 October 2026.</p>
+          <div class="cta-row">
+          </div>
+          <p class="note">I built this for free for a Philippine record label, in exchange for using it in my portfolio. It uses <strong>public data only</strong>, and names are removed.</p>
+        </div>
+
+        <div class="brief">
+          <div><h3>The question</h3><p>Which posts, songs and artists are gaining attention? How does a post compare with a normal post of the same age? Which artists are worth inviting to the next session?</p></div>
+          <div><h3>The data</h3><p>YouTube Data API, Instagram Graph API, TikTok, Spotify charts (kworb) and Deezer catalogs. 3,041 posts tracked, plus benchmark channels from the Philippines, Asia and the US.</p></div>
+          <div><h3>The build</h3><p>Raw JSON saved untouched with a snapshot date, SQL views from raw to staging to mart, and a seven-page Power BI report with a weighted score for ranking artists.</p></div>
+        </div>
+
+        <ul class="kpis" aria-label="Pipeline size">
+          <li><span class="kpi-label">Posts tracked</span><span class="kpi-val">3,041</span></li>
+          <li><span class="kpi-label">SQL scripts</span><span class="kpi-val">44</span></li>
+          <li><span class="kpi-label">Edge Functions</span><span class="kpi-val">17</span></li>
+          <li><span class="kpi-label">Scheduled jobs</span><span class="kpi-val">17</span></li>
+          <li><span class="kpi-label">DAX measures</span><span class="kpi-val">242</span></li>
+          <li><span class="kpi-label">Report pages</span><span class="kpi-val">7</span></li>
+        </ul>
+
+        <div class="project-grid">
+          <article class="project">
+            <p class="project-meta">Extract and load</p>
+            <h3>Many sources, one raw layer</h3>
+            <p>Python scripts and TypeScript Edge Functions call each API and save the response as JSONB with the run date. Raw rows are never edited, so a parser bug is fixed in a view and the data is read again.</p>
+            <ul class="chips small"><li>Python</li><li>yt-dlp</li><li>Playwright</li><li>Supabase</li><li>PostgreSQL</li></ul>
+          </article>
+          <article class="project">
+            <p class="project-meta">Transform</p>
+            <h3>Raw, staging, mart in SQL</h3>
+            <p>Title parsing into artist and song, dimension and daily fact tables, and post age curves, so a new post and an old one can be compared fairly. A labelled synthetic backfill sits in its own schema for testing.</p>
+            <ul class="chips small"><li>SQL views</li><li>CTEs</li><li>Window functions</li><li>Star schema</li></ul>
+          </article>
+          <article class="project">
+            <p class="project-meta">Schedule and quality</p>
+            <h3>Runs, checks itself, stays free</h3>
+            <p>pg_cron calls the Edge Functions and GitHub Actions run the rest. Offline tests, a script that audits every report visual, and a monthly trim keep the database at 257 MB of the 500 MB free limit.</p>
+            <ul class="chips small"><li>pg_cron</li><li>GitHub Actions</li><li>Deno tests</li><li>OAuth 2.0</li></ul>
+          </article>
+        </div>
+
+        <div class="method">
+          <h3>Also built</h3>
+          <ul class="chips">
+            <li>Power BI as a PBIP project (TMDL + PBIR)</li><li>14-day post tracker against usual growth at the same age</li><li>Weighted artist score</li><li>Fan song requests from comments</li>
+            <li>YouTube Analytics OAuth flow</li><li>First dashboard version in Tableau</li>
+          </ul>
+          <p class="note">TikTok has no official data access for this account, so that part uses a scraper. The official Display API connection is built and waits for the account owner.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-card">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">Open to data analyst and data engineering roles</h2>
+            <p>I'm looking for entry-level data analyst, BI and data engineering roles. The quickest way to reach me is email.</p>
+          </div>
+          <ul class="contact-list">
+            <li><span>Email</span><a href="mailto:vicsonyaris29@gmail.com">vicsonyaris29@gmail.com</a></li>
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/vicson-yaris-67a1b9160" target="_blank" rel="noopener">vicson-yaris-67a1b9160</a></li>
+            <li><span>GitHub</span><a href="https://github.com/spark-829" target="_blank" rel="noopener">spark-829</a></li>
+            <li><span>Location</span>Baguio City, Philippines</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Vicson Yaris. The pipeline case study uses public data and labels its synthetic test data.</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+  <script src="../script.js"></script>
+</body>
+</html>
