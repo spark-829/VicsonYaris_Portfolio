@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!-- Built by tools/build_pages.py from index.html. Edit index.html, then run the script. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power BI case study: Olist e-commerce · Vicson Yaris</title>
+  <meta name="description" content="A four-page Power BI analysis of 99,441 Olist e-commerce orders by Vicson Yaris: retention, delivery, products and sellers, with interactive charts.">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" aria-label="Vicson Yaris, home"><span class="brand-mark">VY</span> Vicson Yaris</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../">All projects</a></li>
+          <li><a href="../records-system/">Records system</a></li>
+          <li><a href="../power-bi/" aria-current="page">Power BI</a></li>
+          <li><a href="../excel/">Excel</a></li>
+          <li><a href="../data-pipeline/">Data pipeline</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="project-page">
+    <div class="wrap byline"><p>A project by <strong>Vicson Yaris</strong>, Computer Engineering graduate, Baguio City · <a href="../">See all my projects</a></p></div>
+
+    <section class="section case" id="case-study" aria-labelledby="case-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Featured case study</p>
+          <h2 id="case-title">Why a growing marketplace stopped growing</h2>
+          <p class="section-lede">A four-page Power BI report on Olist, Brazil's largest department-store marketplace. Revenue climbed through 2017 and then went sideways from March 2018. I set out to explain why, and to rank what to fix first.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="../VicsonYaris_Portfolio.pdf" target="_blank" rel="noopener">Open the full report (PDF)</a>
+          </div>
+        </div>
+
+        <div class="brief">
+          <div><h3>The question</h3><p>Is the plateau a demand problem, a value-per-order problem, or a customer-experience problem? And which fixes are worth doing first?</p></div>
+          <div><h3>The data</h3><p>Olist public dataset (Kaggle): 8 related tables covering orders, items, payments, reviews, customers, sellers, products and geolocation. 99,441 orders from Sep 2016 to Oct 2018.</p></div>
+          <div><h3>The build</h3><p>Power Query to clean and shape the tables, a star-schema model, and DAX measures for cohorts, moving averages, deciles, the revenue bridge and seller segmentation. Four synced pages with shared slicers.</p></div>
+        </div>
+
+        <!-- KPI strip, as on the report's Overview page -->
+        <ul class="kpis" aria-label="Headline KPIs">
+          <li><span class="kpi-label">Revenue</span><span class="kpi-val">R$ 13.6M</span></li>
+          <li><span class="kpi-label">Orders</span><span class="kpi-val">99.4K</span></li>
+          <li><span class="kpi-label">Avg order value</span><span class="kpi-val">R$ 136.7</span></li>
+          <li><span class="kpi-label">Repeat purchase rate</span><span class="kpi-val">2.85%</span></li>
+          <li><span class="kpi-label">Avg review score</span><span class="kpi-val">4.09 <small>/ 5</small></span></li>
+          <li><span class="kpi-label">On-time delivery</span><span class="kpi-val">91.9%</span></li>
+        </ul>
+
+        <!-- Report viewer -->
+        <div class="report">
+          <div class="report-bar">
+            <p class="report-title"><span class="dot" aria-hidden="true"></span>Report pages</p>
+            <div class="tabs" role="tablist" aria-label="Report pages">
+              <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+              <button role="tab" id="tab-customers" aria-controls="panel-customers" aria-selected="false" tabindex="-1">Customers</button>
+              <button role="tab" id="tab-delivery" aria-controls="panel-delivery" aria-selected="false" tabindex="-1">Delivery</button>
+              <button role="tab" id="tab-products" aria-controls="panel-products" aria-selected="false" tabindex="-1">Products</button>
+            </div>
+          </div>
+
+          <!-- Overview -->
+          <div class="panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+            <div class="panel-grid">
+              <figure class="chart-card span-2">
+                <figcaption>
+                  <h4>Monthly revenue and 3-month moving average</h4>
+                  <p>Growth flattened from March 2018. The moving average has been sideways for six months.</p>
+                </figcaption>
+                <div class="chart" id="chart-revenue"></div>
+              </figure>
+              <div class="findings">
+                <p class="findings-label">Priority actions</p>
+                <article><span class="tag tag-critical">Critical</span><h5>Retention is the growth ceiling</h5><p>97.1% of 96,096 customers never place a second order. Repeat buyers bring in just 2.8% of revenue.</p></article>
+                <article><span class="tag tag-critical">Critical</span><h5>Growth is all volume</h5><p>In the 12 months to Aug 2018, revenue rose R$ 7.27M on the year before, and 99% of that came from order count. Average order value moved just 0.9%.</p></article>
+                <article><span class="tag tag-watch">Watch</span><h5>Catalogue is broad, not 80/20</h5><p>The top 8 of 73 categories make only 54% of revenue. No single category can carry a turnaround.</p></article>
+              </div>
+            </div>
+            <figure class="shot"><img src="../assets/dashboard/overview.png" alt="Power BI Executive Overview page: KPI cards, monthly revenue trend, revenue bridge, category concentration and priority actions" loading="lazy"><figcaption>The original Power BI page · <a href="../VicsonYaris_Portfolio.pdf" target="_blank" rel="noopener">full report (PDF)</a></figcaption></figure>
+          </div>
+
+          <!-- Customers -->
+          <div class="panel" role="tabpanel" id="panel-customers" aria-labelledby="tab-customers" hidden>
+            <div class="panel-grid">
+              <figure class="chart-card">
+                <figcaption>
+                  <h4>What retention is worth</h4>
+                  <p>Lifetime value per customer. A repeat buyer is worth 1.9× a one-time buyer.</p>
+                </figcaption>
+                <div class="chart" id="chart-ltv"></div>
+              </figure>
+              <figure class="chart-card">
+                <figcaption>
+                  <h4>Where customer value sits</h4>
+                  <p>Revenue by customer decile, highest-spending first. The top 10% hold 41%.</p>
+                </figcaption>
+                <div class="chart" id="chart-deciles"></div>
+              </figure>
+              <div class="findings">
+                <p class="findings-label">Key findings</p>
+                <article><span class="tag tag-critical">Critical</span><h5>One purchase, then gone</h5><p>No monthly cohort has topped 0.8% retention in its second month. Across all cohorts, month-1 retention averages 0.48%.</p></article>
+                <article><span class="tag tag-critical">Critical</span><h5>Value sits in big baskets, not loyalty</h5><p>The top 10% of customers hold 41% of revenue, but it comes from large one-off orders. With 97% buying once, there's no loyal VIP base yet.</p></article>
+                <article><span class="tag tag-watch">Watch</span><h5>Plan against the median</h5><p>The median order is R$ 85 against a mean of R$ 137. A thin tail of large orders pulls the average up 60%.</p></article>
+              </div>
+            </div>
+            <figure class="shot"><img src="../assets/dashboard/customers.png" alt="Power BI Customer and Cohort Analysis page: cohort retention matrix, revenue by customer decile, order value distribution and lifetime value comparison" loading="lazy"><figcaption>The original Power BI page · <a href="../VicsonYaris_Portfolio.pdf" target="_blank" rel="noopener">full report (PDF)</a></figcaption></figure>
+          </div>
+
+          <!-- Delivery -->
+          <div class="panel" role="tabpanel" id="panel-delivery" aria-labelledby="tab-delivery" hidden>
+            <div class="panel-grid">
+              <figure class="chart-card">
+                <figcaption>
+                  <h4>Review score by delivery outcome</h4>
+                  <p>Average stars by how the order actually landed against the promised date.</p>
+                </figcaption>
+                <div class="chart" id="chart-reviews"></div>
+              </figure>
+              <figure class="chart-card">
+                <figcaption>
+                  <h4>Where the days actually go</h4>
+                  <p>Average days from purchase to delivery, split into seller handling and carrier transit.</p>
+                </figcaption>
+                <div class="chart" id="chart-days"></div>
+              </figure>
+              <div class="findings">
+                <p class="findings-label">Key findings</p>
+                <article><span class="tag tag-critical">Critical</span><h5>A small late tail sets the score</h5><p>Orders 8+ days late average 1.73 stars against 4.30 for early ones, a swing of 2.6 stars.</p></article>
+                <article><span class="tag tag-critical">Critical</span><h5>Two states are structurally behind</h5><p>Alagoas (76.1%) and Maranhão (80.3%) deliver on time far less often than the 91.9% national rate.</p></article>
+                <article><span class="tag tag-watch">Watch</span><h5>Sellers aren't the bottleneck</h5><p>Seller handling is about 3 days in every region. Carrier transit ranges from 7.5 days (Southeast) to 19.2 (North).</p></article>
+              </div>
+            </div>
+            <figure class="shot"><img src="../assets/dashboard/delivery.png" alt="Power BI Delivery Performance page: delay versus review score, handling and transit days by region, review score by outcome and on-time rate by state" loading="lazy"><figcaption>The original Power BI page · <a href="../VicsonYaris_Portfolio.pdf" target="_blank" rel="noopener">full report (PDF)</a></figcaption></figure>
+          </div>
+
+          <!-- Products -->
+          <div class="panel" role="tabpanel" id="panel-products" aria-labelledby="tab-products" hidden>
+            <div class="panel-grid">
+              <figure class="chart-card">
+                <figcaption>
+                  <h4>Freight as a share of order value</h4>
+                  <p>By basket size in R$. Around 20% is roughly break-even, and small baskets don't pay for their own freight.</p>
+                </figcaption>
+                <div class="chart" id="chart-freight"></div>
+              </figure>
+              <figure class="chart-card">
+                <figcaption>
+                  <h4>Repeat propensity by category</h4>
+                  <p>Share of customers who order again. The top 8 categories by revenue are shown, against the 2.85% site average.</p>
+                </figcaption>
+                <div class="chart" id="chart-repeat"></div>
+              </figure>
+              <div class="findings">
+                <p class="findings-label">Key findings</p>
+                <article><span class="tag tag-critical">Critical</span><h5>525 sellers are failing at scale</h5><p>These sellers have above-median volume but average under 4 stars, and they carry R$ 3.94M, or 29% of all revenue.</p></article>
+                <article><span class="tag tag-critical">Critical</span><h5>Small baskets lose money on freight</h5><p>Freight is 78% of order value under R$ 25 and 42% at R$ 25–50, against a 20% break-even.</p></article>
+                <article><span class="tag tag-watch">Watch</span><h5>Retention lives in homeware</h5><p>bed_bath_table (4.32%) and furniture_decor (4.20%) repeat well above the 2.85% site average.</p></article>
+              </div>
+            </div>
+            <figure class="shot"><img src="../assets/dashboard/products.png" alt="Power BI Product and Seller Performance page: seller quadrant scatter, category scorecard, freight ratio by basket and repeat rate by category" loading="lazy"><figcaption>The original Power BI page · <a href="../VicsonYaris_Portfolio.pdf" target="_blank" rel="noopener">full report (PDF)</a></figcaption></figure>
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recs">
+          <h3>What I'd tell the business</h3>
+          <ol>
+            <li><strong>Fund a second-order program before more acquisition.</strong> A repeat customer is worth R$ 260 against R$ 138. Moving retention from 2.85% toward the homeware categories' 4%+ is the biggest lever available.</li>
+            <li><strong>Fix the late tail, not the average.</strong> Delivery is 91.9% on time, but the late orders are the ones that sink reviews. Start with carrier transit into the North and Northeast, and with Alagoas and Maranhão specifically.</li>
+            <li><strong>Put a minimum basket or a freight threshold under R$ 50.</strong> Below that line, freight eats 42–78% of the order.</li>
+            <li><strong>Run a seller-quality program for the 525 "fix" sellers.</strong> They carry 29% of revenue at under 4 stars, so improving them protects revenue without having to find new demand.</li>
+          </ol>
+        </div>
+
+        <div class="method">
+          <h3>Techniques on display</h3>
+          <ul class="chips">
+            <li>Star-schema data model</li><li>Power Query ETL</li><li>DAX time intelligence</li><li>3-month moving average</li>
+            <li>Price × volume × mix bridge</li><li>Monthly cohort retention matrix</li><li>Customer decile (Pareto) analysis</li>
+            <li>Median vs. mean distribution</li><li>Seller quadrant segmentation</li><li>Delay-bucket review analysis</li><li>Synced slicers &amp; page navigation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-card">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">Open to data analyst roles</h2>
+            <p>I'm looking for entry-level data analyst and BI roles, and I'm open to analytics and automation collaborations. The quickest way to reach me is email.</p>
+          </div>
+          <ul class="contact-list">
+            <li><span>Email</span><a href="mailto:vicsonyaris29@gmail.com">vicsonyaris29@gmail.com</a></li>
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/vicson-yaris-67a1b9160" target="_blank" rel="noopener">vicson-yaris-67a1b9160</a></li>
+            <li><span>GitHub</span><a href="https://github.com/spark-829" target="_blank" rel="noopener">spark-829</a></li>
+            <li><span>Location</span>Baguio City, Philippines</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Vicson Yaris. Case study data: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Olist public dataset (Kaggle)</a>. The charts on this page were rebuilt from the Power BI report.</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+  <script src="../script.js"></script>
+</body>
+</html>

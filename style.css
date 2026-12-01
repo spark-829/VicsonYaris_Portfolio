@@ -366,3 +366,9 @@ p { margin: 0; }
 .shot-grid .shot, .shot-grid .shot + .shot { margin: 0; }
 @media (max-width: 1000px) { .shot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .shot-grid { grid-template-columns: 1fr; } }
+
+/* Project pages (one per case study, built by tools/build_pages.py) */
+.nav-links a[aria-current="page"] { color: var(--ink); background: var(--surface-2); }
+.byline { padding-top: 20px; font-size: 14px; color: var(--ink-2); }
+.byline a { font-weight: 600; }
+.project-page > .section:first-of-type { border-top: 0; padding-top: 28px; }
