@@ -14,12 +14,12 @@ SRC = (ROOT / "index.html").read_text(encoding="utf-8")
 
 # slug, nav label, section id, page title, meta description, contact heading, contact text, footer note
 PAGES = [
-    ("records-system", "Records system", "rms",
-     "Records Management System for Baguio City · Vicson Yaris",
-     "A working demo of a records management system for Baguio City Hall by Vicson Yaris: all eight job-order modules, access rules in the database, Next.js, Supabase and Cloudflare Workers.",
-     "Open to junior software developer roles",
-     "I'm looking for junior developer roles, especially systems that help a public office serve people faster. The quickest way to reach me is email.",
-     "The records, names and accounts in the demo are made up. It is not an official City system."),
+    ("data-pipeline", "Data pipeline", "pipeline",
+     "Data pipeline case study: social media ELT · Vicson Yaris",
+     "A daily social media ELT pipeline by Vicson Yaris: Python and Edge Functions, Supabase PostgreSQL, SQL models and Power BI.",
+     "Open to data analyst and data engineering roles",
+     "I'm looking for entry-level data analyst, BI and data engineering roles. The quickest way to reach me is email.",
+     "The pipeline case study uses public data and labels its synthetic test data."),
     ("power-bi", "Power BI", "case-study",
      "Power BI case study: Olist e-commerce · Vicson Yaris",
      "A four-page Power BI analysis of 99,441 Olist e-commerce orders by Vicson Yaris: retention, delivery, products and sellers, with interactive charts.",
@@ -32,12 +32,12 @@ PAGES = [
      "Open to data analyst roles",
      "I'm looking for entry-level data analyst and BI roles, and I'm open to analytics and automation collaborations. The quickest way to reach me is email.",
      "The Excel case study uses synthetic data."),
-    ("data-pipeline", "Data pipeline", "pipeline",
-     "Data pipeline case study: social media ELT · Vicson Yaris",
-     "A daily social media ELT pipeline by Vicson Yaris: Python and Edge Functions, Supabase PostgreSQL, SQL models and Power BI.",
-     "Open to data analyst and data engineering roles",
-     "I'm looking for entry-level data analyst, BI and data engineering roles. The quickest way to reach me is email.",
-     "The pipeline case study uses public data and labels its synthetic test data."),
+    ("records-system", "Records system", "rms",
+     "Records Management System for Baguio City · Vicson Yaris",
+     "A working demo of a records management system for Baguio City Hall by Vicson Yaris: all eight job-order modules, access rules in the database, Next.js, Supabase and Cloudflare Workers.",
+     "Open to junior software developer roles",
+     "I'm looking for junior developer roles, especially systems that help a public office serve people faster. The quickest way to reach me is email.",
+     "The records, names and accounts in the demo are made up. It is not an official City system."),
 ]
 
 
@@ -82,6 +82,8 @@ for slug, label, sid, title, desc, c_head, c_text, foot in PAGES:
         '  <div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>\n'
         '  <script src="script.js"></script>\n</body>\n</html>\n'
     )
+    # "Featured" only makes sense on the home page
+    page = page.replace("Featured case study · Data engineering", "Data engineering case study")
     out = ROOT / slug / "index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(fix_paths(page), encoding="utf-8")
