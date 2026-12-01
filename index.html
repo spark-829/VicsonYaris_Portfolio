@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vicson Yaris · Data Analyst</title>
-  <meta name="description" content="Vicson Yaris, data analyst working in Power BI, DAX, Excel, SQL and Python. Featured: a four-page Power BI analysis of 99K Olist e-commerce orders, an Excel sales workbook with PivotTables and VBA, and a daily social media data pipeline from API to Postgres to Power BI.">
+  <meta name="description" content="Vicson Yaris, data analyst working in Power BI, DAX, Excel, SQL and Python. Featured: a four-page Power BI analysis of 99K Olist e-commerce orders, an Excel sales workbook with PivotTables and VBA, a daily social media data pipeline from API to Postgres to Power BI, and a records management system for Baguio City built in Next.js and Supabase.">
   <link rel="stylesheet" href="style.css">
   <script>
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -21,6 +21,7 @@
           <li><a href="#case-study">Power BI</a></li>
           <li><a href="#excel">Excel</a></li>
           <li><a href="#pipeline">Pipeline</a></li>
+          <li><a href="#rms">Records</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#skills">Skills</a></li>
@@ -48,7 +49,8 @@
         <div class="cta-row">
           <a class="btn btn-primary" href="#case-study">See the featured dashboard</a>
           <a class="btn" href="#excel">See the Excel project</a>
-            <a class="btn" href="#pipeline">See the data pipeline</a>
+          <a class="btn" href="#pipeline">See the data pipeline</a>
+          <a class="btn" href="#rms">See the records system</a>
           <a class="btn" href="https://www.linkedin.com/in/vicson-yaris-67a1b9160" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
@@ -425,6 +427,55 @@
             <li>YouTube Analytics OAuth flow</li><li>First dashboard version in Tableau</li>
           </ul>
           <p class="note">TikTok has no official data access for this account, so that part uses a scraper. The official Display API connection is built and waits for the account owner.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECORDS MANAGEMENT SYSTEM (SOFTWARE) ============ -->
+    <section class="section" id="rms" aria-labelledby="rms-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Software case study</p>
+          <h2 id="rms-title">A records management system for Baguio City Hall</h2>
+          <p class="section-lede">Baguio City's job order for a Junior Software Developer asks for a records management system. I built a working demo of it: staff register incoming and outgoing documents, classify and index them, attach scans, search, and follow each record from office to office until it is done. Citizens can check where their document is without an account. Access rules live in the database, so every screen and every query gets the same answer.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://baguio-rms.vicsonyaris29.workers.dev" target="_blank" rel="noopener">Open the live demo</a>
+            <a class="btn" href="https://github.com/spark-829/baguio-records-management-system" target="_blank" rel="noopener">See the code on GitHub</a>
+          </div>
+          <p class="note">This is a <strong>demo with made-up records</strong>, not an official City system. Demo accounts for each role are listed on the sign-in page. The AI assistant runs on DeepSeek for the demo only. Real City use would move it to Claude or an open-weight model on the City's own servers.</p>
+        </div>
+
+        <div class="brief">
+          <div><h3>The brief</h3><p>The job order names eight modules: registering incoming and outgoing records, classification and indexing, digital storage and attachments, search and retrieval, status and history, actions and remarks, user accounts and access, and basic reports. The demo covers all eight.</p></div>
+          <div><h3>The users</h3><p>Records officers, office staff, department heads, an administrator, an auditor and a data protection officer, each seeing only what their role allows. The offices and 228 services come from the City's Citizen's Charter.</p></div>
+          <div><h3>The build</h3><p>Next.js 15 (TypeScript) on Cloudflare Workers, Supabase PostgreSQL with row-level security and guard triggers, Supabase Auth and Storage, and Vitest. English and Filipino throughout.</p></div>
+        </div>
+
+        <ul class="kpis" aria-label="The system in numbers">
+          <li><span class="kpi-label">Job-order modules</span><span class="kpi-val">8 <small>/ 8</small></span></li>
+          <li><span class="kpi-label">Security controls</span><span class="kpi-val">8</span></li>
+          <li><span class="kpi-label">Automated tests</span><span class="kpi-val">660+</span></li>
+          <li><span class="kpi-label">SQL migrations</span><span class="kpi-val">45</span></li>
+          <li><span class="kpi-label">Charter services</span><span class="kpi-val">228</span></li>
+          <li><span class="kpi-label">Record list load</span><span class="kpi-val">30 ms <small>from 9.7 s</small></span></li>
+        </ul>
+
+        <div class="shot-grid">
+          <figure class="shot"><a href="assets/rms/records-dashboard.jpg" target="_blank" rel="noopener"><img src="assets/rms/records-dashboard.jpg" alt="Records section dashboard: late, waiting, ready to send and logged-today counts, due dates by office, and records waiting at the desk" loading="lazy" width="1400" height="820"></a><figcaption>Records desk: what is late, waiting and ready to send</figcaption></figure>
+          <figure class="shot"><a href="assets/rms/register.jpg" target="_blank" rel="noopener"><img src="assets/rms/register.jpg" alt="Register a record form: drop a scan or choose a file, received or sent out, subject, and save to get a tracking number" loading="lazy" width="1400" height="820"></a><figcaption>Registering a record and getting its tracking number</figcaption></figure>
+          <figure class="shot"><a href="assets/rms/search.jpg" target="_blank" rel="noopener"><img src="assets/rms/search.jpg" alt="Records list with search by words, name or tracking number, QR scan, and filters for citizen, government and business records" loading="lazy" width="1400" height="820"></a><figcaption>Search and retrieval, with QR scan and filters</figcaption></figure>
+          <figure class="shot"><a href="assets/rms/track.jpg" target="_blank" rel="noopener"><img src="assets/rms/track.jpg" alt="Public Track your document page: tracking number and tracking code fields, and other ways to complain" loading="lazy" width="1400" height="820"></a><figcaption>Public tracking page for citizens, no account needed</figcaption></figure>
+          <figure class="shot"><a href="assets/rms/admin-dashboard.jpg" target="_blank" rel="noopener"><img src="assets/rms/admin-dashboard.jpg" alt="Administrator dashboard: items needing action, system health checks and the records report" loading="lazy" width="1400" height="820"></a><figcaption>Administrator dashboard: what needs action, system health, reports</figcaption></figure>
+          <figure class="shot"><a href="assets/rms/access.jpg" target="_blank" rel="noopener"><img src="assets/rms/access.jpg" alt="Access history log: sign-ins, failed attempts, records opened and files downloaded, with IP address" loading="lazy" width="1400" height="820"></a><figcaption>Access history: who opened which record, and when</figcaption></figure>
+        </div>
+
+        <div class="method">
+          <h3>Also built</h3>
+          <ul class="chips">
+            <li>Audit log nobody can edit</li><li>Access history per record</li><li>Login lockout after failed tries</li><li>Protected file downloads</li><li>Soft delete with a recycle bin</li><li>AI guardrails and a spending cap</li><li>Data Privacy Act notices</li>
+            <li>QR routing slips</li><li>ARTA due dates and overdue alerts</li><li>Retention schedule</li><li>Barangay map</li><li>AI assistant that shows its sources</li>
+          </ul>
+          <p class="note">I ran my own penetration test on the demo: 13 findings, 8 fixed, the rest written down with the reason. I rewrote the record access rules as set-based policies, which took a staff member's record list (about 5,000 records) from 9.7 seconds to 30 ms. Every pull request runs type checks, lint and tests in GitHub Actions.</p>
         </div>
       </div>
     </section>
