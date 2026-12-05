@@ -16,6 +16,10 @@ When the report changes, export the PDF again and regenerate the four PNGs. Any 
 
 A summary of a daily ELT pipeline built for Nine Degrees North (NDN), a Baguio record label: it collects the label's public YouTube, TikTok and Instagram data (Python and Edge Functions, Supabase PostgreSQL, SQL staging and mart layers, Power BI and a first Tableau version). The figures in the Pipeline section of `index.html` (3,041 posts, 44 SQL scripts, 17 Edge Functions, 17 cron jobs, 242 DAX measures, 7 pages) come from the live (private) project. When it changes, update them there.
 
+## The analytics engineering case study
+
+A personal portfolio project: [retail-ops-analytics](https://github.com/spark-829/retail-ops-analytics). Real Online Retail II orders (UCI, CC BY 4.0) plus a synthetic ERP, loaded to BigQuery, modelled and tested in dbt, run daily by GitHub Actions, dbt docs at https://spark-829.github.io/retail-ops-analytics/. `assets/retail/dbt-lineage.jpg` is the full lineage graph from those docs (5 December 2026). The figures and findings in the `retail` section of `index.html` come from that repo's README and `docs/findings.md`. When it changes, update them here.
+
 ## The Excel case study
 
 A sales and distribution workbook for a fictional FMCG distributor in North Luzon, built in Excel with formulas, PivotTables, slicers and VBA. The data is synthetic (generated with a Python script), and the site says so.
@@ -38,6 +42,7 @@ Each case study also has its own page, so a different link can be sent for each 
 - `power-bi/`: https://spark-829.github.io/VicsonYaris_Portfolio/power-bi/
 - `excel/`: https://spark-829.github.io/VicsonYaris_Portfolio/excel/
 - `data-pipeline/`: https://spark-829.github.io/VicsonYaris_Portfolio/data-pipeline/
+- `analytics-engineering/`: https://spark-829.github.io/VicsonYaris_Portfolio/analytics-engineering/
 
 These pages are built from `index.html` by `python3 tools/build_pages.py`. Edit `index.html`, then run the script and commit both. Page titles, descriptions and the contact text for each page are set at the top of the script.
 
