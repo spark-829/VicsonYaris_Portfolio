@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Built by tools/build_pages.py from index.html. Edit index.html, then run the script. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics engineering case study: dbt and BigQuery retail warehouse · Vicson Yaris</title>
+  <meta name="description" content="A personal portfolio project by Vicson Yaris: real Online Retail II orders and a labelled synthetic ERP, loaded to BigQuery, modelled and tested in dbt, scheduled daily in GitHub Actions, with an RFM and churn notebook.">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" aria-label="Vicson Yaris, home"><span class="brand-mark">VY</span> Vicson Yaris</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../">All projects</a></li>
+          <li><a href="../data-pipeline/">Data pipeline</a></li>
+          <li><a href="../analytics-engineering/" aria-current="page">dbt + BigQuery</a></li>
+          <li><a href="../power-bi/">Power BI</a></li>
+          <li><a href="../excel/">Excel</a></li>
+          <li><a href="../records-system/">Records system</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="project-page">
+    <div class="wrap byline"><p>A project by <strong>Vicson Yaris</strong>, Computer Engineering graduate, Baguio City · <a href="../">See all my projects</a></p></div>
+
+    <section class="section" id="retail" aria-labelledby="retail-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Analytics engineering case study</p>
+          <h2 id="retail-title">A retail warehouse in dbt and BigQuery, rebuilt and tested every day</h2>
+          <p class="section-lede">A personal portfolio project. I took two years of real online-retail orders, added a synthetic ERP (stock, purchase orders, suppliers, shipments and freight bills), and built the warehouse a small retailer's operations team would use: raw data in BigQuery, dbt models from staging to marts, tests that stop a bad run, and a churn model on top. GitHub Actions runs it every day and publishes the dbt docs.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/spark-829/retail-ops-analytics" target="_blank" rel="noopener">See the code on GitHub</a>
+            <a class="btn" href="https://spark-829.github.io/retail-ops-analytics/" target="_blank" rel="noopener">Browse the dbt docs and lineage</a>
+            <a class="btn" href="https://github.com/spark-829/retail-ops-analytics/blob/main/analysis/customer_rfm_churn.ipynb" target="_blank" rel="noopener">Read the churn notebook</a>
+          </div>
+          <p class="note">The order data is real: <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" target="_blank" rel="noopener">Online Retail II</a> (UCI, CC BY 4.0), a UK gift wholesaler, Dec 2009 to Dec 2011. The ERP data is <strong>synthetic</strong>, made by a script with a fixed seed, and labelled as synthetic in the repo and in the dbt docs. The findings below come from the real orders only.</p>
+        </div>
+
+        <div class="brief">
+          <div><h3>The question</h3><p>Who are the customers worth keeping, and who is about to stop buying? When does demand peak, and is the returns number telling the truth? On the operations side: what is running low, which suppliers deliver late, and which freight bills are wrong?</p></div>
+          <div><h3>The data</h3><p>1,067,371 real order lines from Online Retail II. A generated ERP for the same 500 products: item master, suppliers, purchase orders, receipts, daily stock, shipments and carrier invoices, with planted problems such as duplicates, late files and a mid-year system upgrade.</p></div>
+          <div><h3>The build</h3><p>A Python loader that skips files it has already loaded, dbt models in three layers, a snapshot for item history, two incremental fact tables, 112 dbt tests, sqlfluff in CI, and an RFM and churn notebook in scikit-learn.</p></div>
+        </div>
+
+        <ul class="kpis" aria-label="The project in numbers">
+          <li><span class="kpi-label">Real order lines</span><span class="kpi-val">1.07M</span></li>
+          <li><span class="kpi-label">dbt models</span><span class="kpi-val">24</span></li>
+          <li><span class="kpi-label">dbt tests</span><span class="kpi-val">112</span></li>
+          <li><span class="kpi-label">Sources</span><span class="kpi-val">10</span></li>
+          <li><span class="kpi-label">Customers scored</span><span class="kpi-val">5,852</span></li>
+          <li><span class="kpi-label">Churn ROC-AUC</span><span class="kpi-val">0.79 <small>vs 0.76 rule</small></span></li>
+        </ul>
+
+        <div class="project-grid">
+          <article class="project">
+            <p class="project-meta">1 · Extract and load</p>
+            <h3>Daily files into BigQuery</h3>
+            <p>Each day lands as CSV files. The loader records every file's hash, so a re-run loads nothing twice, a re-sent file replaces its old rows, and new columns are added. Every row keeps its source file and load time.</p>
+            <ul class="chips small"><li>Python</li><li>pandas</li><li>BigQuery load jobs</li><li>DuckDB</li></ul>
+          </article>
+          <article class="project">
+            <p class="project-meta">2 · Transform and test</p>
+            <h3>Staging, intermediate, marts in dbt</h3>
+            <p>Staging cleans codes, mixed date formats and duplicates. Marts give a star schema: order lines, returns, daily stock, purchase orders, shipments and customer cohorts. A failing test stops the run, and CI proves it with a planted bad row.</p>
+            <ul class="chips small"><li>dbt Core</li><li>Jinja macros</li><li>Snapshot (SCD2)</li><li>Incremental models</li><li>sqlfluff</li></ul>
+          </article>
+          <article class="project">
+            <p class="project-meta">3 · Schedule and serve</p>
+            <h3>Runs every day, no keys stored</h3>
+            <p>A GitHub Actions cron loads the next day, builds and tests the models, scores customers and publishes the dbt docs to GitHub Pages. It signs in to Google Cloud with Workload Identity Federation, so no key file sits in the repo.</p>
+            <ul class="chips small"><li>GitHub Actions</li><li>Google Cloud IAM</li><li>GitHub Pages</li><li>scikit-learn</li></ul>
+          </article>
+        </div>
+
+        <figure class="shot"><a href="../assets/retail/dbt-lineage.jpg" target="_blank" rel="noopener"><img src="../assets/retail/dbt-lineage.jpg" alt="dbt lineage graph: 10 sources on the left flow through staging and intermediate models into dimension and fact tables, which feed the Power BI report and the RFM and churn notebook" loading="lazy" width="1600" height="764"></a><figcaption>Lineage from the dbt docs: sources (green) to staging, marts and the two uses downstream (orange) · <a href="https://spark-829.github.io/retail-ops-analytics/" target="_blank" rel="noopener">open the live docs</a></figcaption></figure>
+
+        <div class="recs">
+          <h3>What the real data says, ranked by impact</h3>
+          <ol>
+            <li><strong>Revenue sits with a few customers.</strong> The top 10% of customers bring 63% of net revenue. The RFM "Champions" (1,305 of 5,852 customers) hold 69%. Ireland, the biggest market outside the UK at about £603k, is just 3 customers. Keeping these accounts matters more than finding new ones.</li>
+            <li><strong>The year peaks hard in autumn.</strong> Revenue averaged about £708k a month from May to August 2011 and reached £1.43M in November, so buying for the peak has to start in late summer.</li>
+            <li><strong>The 2011 returns rate looks doubled, but it isn't.</strong> It reads 4.8% against 2.5% in 2010. Two bulk orders cancelled right after ordering (£245,653 together) explain the jump. Without them, 2011 is 2.3%, slightly better than 2010. A returns KPI needs an outlier rule.</li>
+            <li><strong>About a fifth of new customers come back the next month.</strong> 21% of a monthly cohort buys again in month 1, and about 17% are still buying in months 6 and 12.</li>
+            <li><strong>A churn model adds a little over "days since last order".</strong> Gradient boosting scores ROC-AUC 0.79 against 0.76 for the recency rule, with better-calibrated probabilities. Recency carries most of the signal, and the notebook says so.</li>
+          </ol>
+        </div>
+
+        <div class="method">
+          <h3>What's synthetic, and what's next</h3>
+          <ul class="chips">
+            <li>Synthetic: item master and suppliers</li><li>Synthetic: purchase orders and receipts</li><li>Synthetic: daily stock</li><li>Synthetic: shipments and freight bills</li>
+          </ul>
+          <p class="note">The freight check flagged 889 of the 892 billing errors the generator planted, with no false alarms. That shows the check works; it is not a business finding. Next: a Power BI report on the marts, and moving BigQuery off the free sandbox so the snapshot and incremental merges also run there (today they run on DuckDB in CI).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-card">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">Open to analytics engineering and data roles</h2>
+            <p>I'm looking for entry-level analytics engineering, data analyst and BI roles. The quickest way to reach me is email.</p>
+          </div>
+          <ul class="contact-list">
+            <li><span>Email</span><a href="mailto:vicsonyaris29@gmail.com">vicsonyaris29@gmail.com</a></li>
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/vicson-yaris-67a1b9160" target="_blank" rel="noopener">vicson-yaris-67a1b9160</a></li>
+            <li><span>GitHub</span><a href="https://github.com/spark-829" target="_blank" rel="noopener">spark-829</a></li>
+            <li><span>Location</span>Baguio City, Philippines</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Vicson Yaris. Order data: <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" target="_blank" rel="noopener">Online Retail II (UCI, CC BY 4.0)</a>. The ERP data in this project is synthetic.</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+  <script src="../script.js"></script>
+</body>
+</html>
