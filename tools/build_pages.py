@@ -47,6 +47,17 @@ PAGES = [
 ]
 
 
+SITE = "https://spark-829.github.io/VicsonYaris_Portfolio/"
+# Link preview image for each page (shown when the link is shared on LinkedIn, Slack, etc.)
+PREVIEW = {
+    "data-pipeline": "assets/previews/data-pipeline.png",
+    "analytics-engineering": "assets/retail/dbt-lineage.jpg",
+    "power-bi": "assets/previews/power-bi.png",
+    "excel": "assets/previews/excel.png",
+    "records-system": "assets/previews/records-system.png",
+}
+
+
 def section(sid):
     m = re.search(r'\n    <section class="[^"]*" id="%s".*?\n    </section>\n' % re.escape(sid), SRC, re.S)
     assert m, sid
@@ -66,6 +77,10 @@ for slug, label, sid, title, desc, c_head, c_text, foot in PAGES:
     head = head_m.group(0)
     head = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", head)
     head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', head)
+    head = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{title}">', head)
+    head = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', head)
+    head = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{SITE}{slug}/">', head)
+    head = re.sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{SITE}{PREVIEW.get(slug, PREVIEW["data-pipeline"])}">', head)
     nav = ['          <li><a href="../">All projects</a></li>']
     for s2, l2, *_ in PAGES:
         cur = ' aria-current="page"' if s2 == slug else ""
