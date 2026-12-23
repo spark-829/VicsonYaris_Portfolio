@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vicson Yaris · Data Analyst</title>
-  <meta name="description" content="Vicson Yaris, data analyst working in Power BI, DAX, Excel, SQL and Python. Featured: a daily social media data pipeline from API to Postgres to Power BI. Also a four-page Power BI analysis of 99K Olist e-commerce orders, an Excel sales workbook with PivotTables and VBA, and a records management system for Baguio City built in Next.js and Supabase.">
+  <meta name="description" content="Vicson Yaris, data analyst working in Power BI, DAX, Excel, SQL and Python. Featured: a daily social media data pipeline from API to Postgres to Power BI. Also a dbt and BigQuery retail warehouse, a four-page Power BI analysis of 99K Olist e-commerce orders, an Excel sales workbook with PivotTables and VBA, and a records management system for Baguio City built in Next.js and Supabase.">
   <link rel="stylesheet" href="style.css">
   <script>
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -46,7 +46,7 @@
       <div class="hero-copy">
         <p class="eyebrow">Data Analyst · Baguio City, Philippines</p>
         <h1>I find the few numbers that actually move a business&nbsp;— and build the dashboard that makes them obvious.</h1>
-        <p class="lede">I'm Vicson Yaris, a Computer Engineering graduate and top-of-class Data Analytics Level&nbsp;III certificate holder. I work in Power BI, DAX, Excel, PostgreSQL and Python. I build the whole path from API to database to dashboard, and I've automated real reporting workflows in the Power Platform.</p>
+        <p class="lede">I'm Vicson Yaris, a Computer Engineering graduate and top-of-class Data Analytics Level&nbsp;III certificate holder. I work in Power BI, DAX, Excel, PostgreSQL, dbt, BigQuery and Python. I build the whole path from API to database to dashboard, and I've automated real reporting workflows in the Power Platform.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#pipeline">See the featured data pipeline</a>
           <a class="btn" href="#retail">See the dbt + BigQuery project</a>
@@ -150,13 +150,13 @@
         <div class="brief">
           <div><h3>The question</h3><p>Who are the customers worth keeping, and who is about to stop buying? When does demand peak, and is the returns number telling the truth? On the operations side: what is running low, which suppliers deliver late, and which freight bills are wrong?</p></div>
           <div><h3>The data</h3><p>1,067,371 real order lines from Online Retail II. A generated ERP for the same 500 products: item master, suppliers, purchase orders, receipts, daily stock, shipments and carrier invoices, with planted problems such as duplicates, late files and a mid-year system upgrade.</p></div>
-          <div><h3>The build</h3><p>A Python loader that skips files it has already loaded, dbt models in three layers, a snapshot for item history, two incremental fact tables, 112 dbt tests, sqlfluff in CI, and an RFM and churn notebook in scikit-learn.</p></div>
+          <div><h3>The build</h3><p>A Python loader that skips files it has already loaded, dbt models in three layers, a snapshot for item history, two incremental fact tables, 113 dbt tests, sqlfluff in CI, and an RFM and churn notebook in scikit-learn.</p></div>
         </div>
 
         <ul class="kpis" aria-label="The project in numbers">
           <li><span class="kpi-label">Real order lines</span><span class="kpi-val">1.07M</span></li>
           <li><span class="kpi-label">dbt models</span><span class="kpi-val">24</span></li>
-          <li><span class="kpi-label">dbt tests</span><span class="kpi-val">112</span></li>
+          <li><span class="kpi-label">dbt tests</span><span class="kpi-val">113</span></li>
           <li><span class="kpi-label">Sources</span><span class="kpi-val">10</span></li>
           <li><span class="kpi-label">Customers scored</span><span class="kpi-val">5,852</span></li>
           <li><span class="kpi-label">Churn ROC-AUC</span><span class="kpi-val">0.79 <small>vs 0.76 rule</small></span></li>
@@ -564,9 +564,17 @@
         </div>
         <div class="project-grid">
           <article class="project">
-            <p class="project-meta">Client website · Nov 2026</p>
+            <p class="project-meta">Software demo · Dec 2026</p>
+            <h3>Health IT helpdesk</h3>
+            <p>A working demo of the support desk a regional health office would run: calls and tickets from health facilities, site visits, account requests, a tracker for monthly report submissions, a searchable FAQ, and a monthly report the unit head approves. Access rules sit in the database, so a facility only sees its own tickets. The facilities and people are made up, no patient data is stored, and it is not affiliated with the Department of Health.</p>
+            <ul class="chips small"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Supabase</li><li>Vitest</li></ul>
+            <a class="link" href="https://spark-829.github.io/health-it-helpdesk/" target="_blank" rel="noopener">Open the live demo →</a>
+            <a class="link" href="https://github.com/spark-829/health-it-helpdesk" target="_blank" rel="noopener">See the code on GitHub →</a>
+          </article>
+          <article class="project">
+            <p class="project-meta">Client website · Nov – Dec 2026</p>
             <h3>Be Better Wellness Center website</h3>
-            <p>The website of a wellness center in Baguio City: services, product and price lists, a map, and a form where a visitor asks for an appointment from their phone. Each request is saved in Supabase and alerts the staff by email and Telegram, and staff confirm it from a private admin page. Google Analytics only starts after the visitor accepts cookies.</p>
+            <p>The website of a wellness center in Baguio City: services, product and price lists, a map, and a form where a visitor asks for an appointment from their phone. Each request is saved in Supabase and alerts the staff by email and Telegram, and staff confirm it from a private admin page. Nine services have their own page, and the site carries local search data (business schema, FAQ, sitemap). Google Analytics only starts after the visitor accepts cookies.</p>
             <ul class="chips small"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li><li>Cloudflare Workers</li></ul>
             <a class="link" href="https://bebetterwellnesscenter.com" target="_blank" rel="noopener">Visit the live site →</a>
           </article>
@@ -611,8 +619,9 @@
           <ol class="timeline">
             <li>
               <p class="tl-when">2024 – Present</p>
-              <h3>IEM Engineer <span>· Philippine record label</span></h3>
+              <h3>In-Ear Monitor (IEM) Engineer, part time <span>· Nine Degrees North</span></h3>
               <ul>
+                <li>I set up, run and monitor in-ear monitoring systems for performers at concerts and live gigs.</li>
                 <li>I diagnose equipment failures through systematic testing and root-cause analysis.</li>
                 <li>I monitor equipment performance and document maintenance to support planning and continuous improvement.</li>
                 <li>I work with technical teams to improve maintenance efficiency and minimise downtime.</li>
@@ -625,6 +634,16 @@
                 <li>I built and enhanced HR reporting workbooks with advanced Excel formulas, PivotTables and Power Query.</li>
                 <li>I developed Power BI dashboards with DAX measures and calculated columns.</li>
                 <li>I automated recruitment workflows in Power Apps and Power Automate, cutting manual processing time by about 40%.</li>
+              </ul>
+            </li>
+            <li>
+              <p class="tl-when">2021 – 2024</p>
+              <h3>IT Administrator, part time <span>· Mountain Lodge Hotel and Restaurant, Baguio City</span></h3>
+              <ul>
+                <li>I managed the hotel's Microsoft Access database for about two years.</li>
+                <li>I kept online bookings in sync with the hotel's local booking system.</li>
+                <li>I built Excel sheets for managing hotel files and records.</li>
+                <li>I set up and looked after the network for staff and guests, and fixed problems on printers, TVs and other electronics.</li>
               </ul>
             </li>
           </ol>
@@ -656,8 +675,9 @@
         </div>
         <div class="skill-groups">
           <div class="skill-group"><h3>Analysis &amp; BI</h3><ul class="chips"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Tableau</li><li>Excel (advanced)</li><li>PivotTables</li><li>VBA</li><li>Looker Studio</li></ul></div>
-          <div class="skill-group"><h3>Data &amp; code</h3><ul class="chips"><li>PostgreSQL / SQL</li><li>Supabase</li><li>pg_cron</li><li>REST APIs</li><li>TypeScript</li><li>GitHub Actions</li><li>Python</li><li>pandas</li><li>Next.js</li><li>Django</li><li>Firebase Realtime DB</li><li>C++</li><li>Java</li><li>PHP</li><li>MicroPython</li></ul></div>
-          <div class="skill-group"><h3>Automation</h3><ul class="chips"><li>Power Apps</li><li>Power Automate</li><li>SharePoint</li></ul></div>
+          <div class="skill-group"><h3>Data engineering</h3><ul class="chips"><li>PostgreSQL / SQL</li><li>dbt Core</li><li>Google BigQuery</li><li>DuckDB</li><li>Supabase</li><li>Python</li><li>pandas</li><li>scikit-learn</li><li>pg_cron</li><li>GitHub Actions</li><li>REST APIs</li><li>Microsoft Access</li></ul></div>
+          <div class="skill-group"><h3>Web &amp; code</h3><ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>Django</li><li>Cloudflare Workers</li><li>Vercel</li><li>Docker</li><li>Vitest</li><li>Firebase Realtime DB</li><li>C++</li><li>Java</li><li>PHP</li><li>MicroPython</li></ul></div>
+          <div class="skill-group"><h3>Automation</h3><ul class="chips"><li>Power Apps</li><li>Power Automate</li><li>SharePoint</li><li>n8n</li><li>Google Apps Script</li></ul></div>
           <div class="skill-group"><h3>How I work</h3><ul class="chips"><li>Data cleaning &amp; validation</li><li>Dashboard storytelling</li><li>Root-cause analysis</li><li>Process improvement</li><li>Documentation</li></ul></div>
         </div>
       </div>
@@ -669,8 +689,8 @@
         <div class="contact-card">
           <div>
             <p class="eyebrow">Contact</p>
-            <h2 id="contact-title">Open to data analyst roles</h2>
-            <p>I'm looking for entry-level data analyst and BI roles, and I'm open to analytics and automation collaborations. The quickest way to reach me is email.</p>
+            <h2 id="contact-title">Open to data and junior developer roles</h2>
+            <p>I'm looking for data analyst, BI, analytics engineering and junior developer roles, remote or in Baguio. The quickest way to reach me is email.</p>
           </div>
           <ul class="contact-list">
             <li><span>Email</span><a href="mailto:vicsonyaris29@gmail.com">vicsonyaris29@gmail.com</a></li>

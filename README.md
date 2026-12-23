@@ -34,6 +34,10 @@ The workbook's source (generator, build script, VBA modules) lives outside this 
 
 A software project: a demo Records Management System built for Baguio City's Junior Software Developer job order (Next.js, Supabase, Cloudflare Workers). Live demo: https://baguio-rms.vicsonyaris29.workers.dev, code: https://github.com/spark-829/baguio-records-management-system. The six screenshots in `assets/rms/` are 1400 px JPEGs made from the live site on 30 November 2026. The figures in the Records section of `index.html` (8 modules, 8 security controls, 660+ tests, 45 migrations, 228 services, 9.7 s to 30 ms) come from that repo. When it changes, update them here.
 
+## Other projects
+
+The cards under "Other projects" cover smaller work: the [health IT helpdesk demo](https://github.com/spark-829/health-it-helpdesk) (live at https://spark-829.github.io/health-it-helpdesk/), the Be Better Wellness Center and Nine Degrees North client sites, the Pacificall work and the capstone.
+
 ## Project pages
 
 Each case study also has its own page, so a different link can be sent for each kind of job:

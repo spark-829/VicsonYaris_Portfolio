@@ -75,7 +75,7 @@ for slug, label, sid, title, desc, c_head, c_text, foot in PAGES:
     topbar = re.sub(r'<ul class="nav-links" id="nav-links">.*?</ul>',
                     '<ul class="nav-links" id="nav-links">\n' + "\n".join(nav) + "\n        </ul>", topbar, flags=re.S)
     topbar = topbar.replace('href="#top"', 'href="../"')
-    c = contact.replace('Open to data analyst roles', c_head)
+    c = contact.replace('Open to data and junior developer roles', c_head)
     c = re.sub(r"(<h2 id=\"contact-title\">.*?</h2>\n\s*<p>).*?(</p>)", lambda m: m.group(1) + c_text + m.group(2), c, flags=re.S)
     byline = ('    <div class="wrap byline"><p>A project by <strong>Vicson Yaris</strong>, Computer Engineering graduate, '
               'Baguio City · <a href="../">See all my projects</a></p></div>\n')
