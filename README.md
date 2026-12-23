@@ -51,3 +51,7 @@ These pages are built from `index.html` by `python3 tools/build_pages.py`. Edit 
 - `index.html`: all page content
 - `style.css`: layout and the light and dark themes
 - `script.js`: chart data and rendering for both case studies, report tabs, theme toggle, mobile menu
+
+## Tech Used list
+
+`_docs/Tech Used.md` is the canonical, evidence-backed list of every technology Vic has used (repo, project or "Vic confirmed" plus date). Check it before any CV, cover letter or application claims Vic has or hasn't used a tech, and update it whenever a new tech is used. The leading underscore keeps it out of the GitHub Pages (Jekyll) build, so it is not served on the live site; it is still visible in this public repo.
