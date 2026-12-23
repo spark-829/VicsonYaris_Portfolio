@@ -20,6 +20,7 @@ Built 3 December 2026 from every GitHub repo under `spark-829` (16 repos, read a
 | bebetterwellcenter_website (private) | Wellness center site with booking requests, Cloudflare |
 | VicsonYaris_Portfolio (public) | Portfolio site on GitHub Pages: Power BI, Excel, pipeline and RMS case studies |
 | retail-ops-analytics (public, 5 Dec 2026) | Analytics engineering portfolio project: real UCI Online Retail II orders plus synthetic ERP data, loaded to BigQuery, modelled and tested with dbt, scheduled in GitHub Actions |
+| health-it-helpdesk (public, Dec 2026) | Health IT support desk demo with fictional data, live at spark-829.github.io/health-it-helpdesk |
 | beezaide (private) | beezaide.com site built from a Next.js template |
 | MTY-Biogas (private, Nov 2025) | Django biogas monitoring dashboard with Firebase, from an AppSeed Argon template |
 | Esp32_Code, Testessss (private) | ESP32 MicroPython firmware: Wi-Fi setup portal, sensor reads, Firebase |
@@ -57,6 +58,7 @@ Built 3 December 2026 from every GitHub repo under `spark-829` (16 repos, read a
 | Tailwind CSS (v4) | Repo: RMS, NDN_Website, BBWC, REALS.PH_PIPELINE/web, beezaide; MTY-Biogas (Tailwind build) |
 | shadcn/ui, Base UI, lucide-react, class-variance-authority | Repo: NDN_Website, BBWC, REALS.PH_PIPELINE/web |
 | Zod (validation) | Repo: RMS (`zod` dependency, used in `records/new/actions.ts`) |
+| Vite, React 19, React Router (hash router) | Repo: health-it-helpdesk (single-page app on GitHub Pages, Supabase with RLS, Tailwind 4) |
 | pdf-lib, pdfjs-dist, qrcode, postal-mime | Repo: RMS (PDF handling, QR routing slips, email parsing) |
 | Django | Repo: MTY-Biogas (views, forms, Firebase auth; Template base). Forks: Django-tailwind-sample, DashboardDemo |
 | gunicorn, whitenoise | Repo: MTY-Biogas (Template) |
@@ -78,6 +80,7 @@ Built 3 December 2026 from every GitHub repo under `spark-829` (16 repos, read a
 | Firebase (Realtime Database, Auth, firebase_admin) | Repo: MTY-Biogas, Esp32_Code |
 | SQLite | Template/Fork: MTY-Biogas, Django-tailwind-sample |
 | Google BigQuery | Repo: retail-ops-analytics (raw, staging, marts, ml datasets; loaded with google-cloud-bigquery; daily run green from 5 Dec 2026). Runs on the free BigQuery sandbox, so MERGE/DELETE (incremental merges, snapshots) run on DuckDB in CI, not on BigQuery |
+| Microsoft Access | Vic's word (2026-12-18): about 2 years of database management at Mountain Lodge Hotel and Restaurant (IT Administrator, 2021-2024). No files or repo |
 | DuckDB | Repo: retail-ops-analytics (local and CI warehouse; dbt-duckdb) |
 
 ## Hosting, deploy and DevOps
@@ -103,7 +106,7 @@ Built 3 December 2026 from every GitHub repo under `spark-829` (16 repos, read a
 
 | Tech | Evidence |
 |---|---|
-| Vitest | Repo: RMS (`npm test`, 660+ tests per portfolio) |
+| Vitest | Repo: RMS (`npm test`, 660+ tests per portfolio), health-it-helpdesk (45 tests) |
 | pytest | Repo: REALS.PH_PIPELINE, retail-ops-analytics (loader and generator tests) |
 | dbt tests (generic, singular, custom generic tests), sqlfluff | Repo: retail-ops-analytics (112 dbt tests, sqlfluff lint in CI) |
 | Python unit tests, Deno tests | Repo/Docs: ndn-social-pipeline (`test_extract_*.py`, Edge Function helper tests) |
@@ -144,7 +147,8 @@ Built 3 December 2026 from every GitHub repo under `spark-829` (16 repos, read a
 | TikTok Business API | Repo: ndn-social-pipeline (`027_tiktok_business_api.sql`, STEP6B doc) |
 | Spotify, Deezer, kworb | Repo: ndn-social-pipeline |
 | Google Calendar API | Repo: NDN_Website (calendar page) |
-| Google Analytics 4 | Repo: BBWC (code in place, switched off until the owner adds an ID) |
+| Google Analytics 4 | Repo: BBWC (ID set, loads only after the visitor accepts cookies) |
+| Cloudflare Web Analytics | Repo: BBWC (`src/app/layout.tsx`, live from Dec 2026) |
 | Plausible | Docs mention only (NDN_Website, BBWC, REALS) |
 | OAuth 2.0 | Repo: ndn-social-pipeline (YouTube Analytics consent flow) |
 
