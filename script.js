@@ -363,8 +363,10 @@ const CHARTS = {
   xauto: () => {}
 };
 
-/* Tabs (WAI-ARIA pattern with arrow-key support), one independent set per tablist */
+/* Tabs (WAI-ARIA pattern with arrow-key support), one independent set per tablist.
+   Each tab can be linked to by its button's id, e.g. #tab-delivery */
 const activeTabs = [];
+const tabSelectors = new Map();   // tab id -> function that selects that tab
 function renderActive() { activeTabs.forEach(k => CHARTS[k] && CHARTS[k]()); }
 
 document.querySelectorAll('[role="tablist"]').forEach((list, slot) => {
@@ -376,16 +378,22 @@ document.querySelectorAll('[role="tablist"]').forEach((list, slot) => {
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
-    if (focus) tab.focus();
+    if (focus) tab.focus({ preventScroll: true });
     activeTabs[slot] = tab.id.replace('tab-', '');
     hideTip();
     CHARTS[activeTabs[slot]]();
   }
+  // Chosen by the visitor: also put the tab's link in the address, without a Back entry or a scroll
+  function chooseTab(tab, focus) {
+    selectTab(tab, focus);
+    history.replaceState(history.state, '', '#' + tab.id);
+  }
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => selectTab(t));
+    tabSelectors.set(t.id, () => selectTab(t));
+    t.addEventListener('click', () => chooseTab(t));
     t.addEventListener('keydown', e => {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+      if (d) { e.preventDefault(); chooseTab(tabs[(i + d + tabs.length) % tabs.length], true); }
     });
   });
   activeTabs[slot] = (tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0]).id.replace('tab-', '');
@@ -399,6 +407,20 @@ window.addEventListener('resize', () => {
   clearTimeout(rt); rt = setTimeout(renderActive, 120);
 });
 renderActive();
+
+/* Select the tab named in the address. Returns its button, or null when the # part is not a tab */
+function openLinkedTab() {
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return null; }   // malformed, e.g. "#%"
+  if (!tabSelectors.has(id)) return null;
+  tabSelectors.get(id)();
+  return document.getElementById(id);
+}
+openLinkedTab();   // the browser scrolls to the button itself on page load
+window.addEventListener('hashchange', () => {
+  const tab = openLinkedTab();
+  if (tab) tab.scrollIntoView();   // also after Back or Forward, which would restore the old position
+});
 
 /* Screenshots: hide the slot until a PNG exists in assets/dashboard/ */
 document.querySelectorAll('.shot img').forEach(img => {

@@ -50,6 +50,20 @@ Each case study also has its own page, so a different link can be sent for each 
 
 These pages are built from `index.html` by `python3 tools/build_pages.py`. Edit `index.html`, then run the script and commit both. Page titles, descriptions and the contact text for each page are set at the top of the script.
 
+## Link to a report tab
+
+Every Power BI and Excel tab has its own link: the page address, then `#`, then the `id` of the tab's button in `index.html`. The link opens that tab and scrolls to its report. It works on the home page and on that report's own page:
+
+- https://spark-829.github.io/VicsonYaris_Portfolio/power-bi/#tab-delivery
+- https://spark-829.github.io/VicsonYaris_Portfolio/#tab-xteam
+
+| Report | Tab links |
+| --- | --- |
+| Power BI | `#tab-overview`, `#tab-customers`, `#tab-delivery`, `#tab-products` |
+| Excel | `#tab-xdash` (Dashboard), `#tab-xteam` (Sales team), `#tab-xmix` (Customers & products), `#tab-xauto` (Pivots & macros) |
+
+To get a link, choose the tab on the site and copy the address from the browser.
+
 ## Files
 
 - `index.html`: all page content
